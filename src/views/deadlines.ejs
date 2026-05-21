@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deadlines</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="app-layout">
+  <%- include('partials/sidebar', { active: active }) %>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h2>Deadlines</h2>
+      <p>View upcoming, completed, and missed assessments</p>
+    </div>
+
+    <div class="grid-3 stats-row">
+      <div class="stat-card">
+        <div class="stat-icon orange">⏳</div>
+        <div>
+          <h4>Upcoming</h4>
+          <div class="stat-value" id="deadlineUpcomingCount">0</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div>
+          <h4>Completed</h4>
+          <div class="stat-value" id="deadlineCompletedCount">0</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon red">⚠️</div>
+        <div>
+          <h4>Missed</h4>
+          <div class="stat-value" id="deadlineMissedCount">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card section-spacer">
+      <div class="card-header">
+        <h3>All Deadlines</h3>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Assessment</th>
+              <th>Deadline</th>
+              <th>Status</th>
+              <th>Progress</th>
+            </tr>
+          </thead>
+          <tbody id="deadlinesTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/js/deadlines.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

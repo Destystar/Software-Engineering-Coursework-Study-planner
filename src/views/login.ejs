@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Planner - Login</title>
+    <link rel="stylesheet" href="/css/login.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container" id="container">
+      <div class="form-container register-container">
+        <form id="register-form">
+          <h1>Register</h1>
+          <div class="form-control">
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Username"
+              required
+            />
+            <small id="username-error"></small>
+            <span></span>
+          </div>
+          <div class="form-control">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Email"
+              maxlength="32"
+              required
+            />
+            <small id="email-error"></small>
+            <span></span>
+          </div>
+          <div class="form-control">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Password"
+              autocomplete="new-password"
+              required
+            />
+            <small id="password-error"></small>
+            <span></span>
+          </div>
+          <div class="form-control">
+            <input
+              type="password"
+              id="password-confirm"
+              name="password-confirm"
+              placeholder="Confirm Password"
+              required
+            />
+            <small id="password-confirm-error"></small>
+            <span></span>
+          </div>
+          <button type="submit" value="submit">Register</button>
+          <span>Register with Different Account</span>
+          <div class="social-container">
+            <a href="#" class="social"
+              ><i class="fa-brands fa-facebook-f"></i
+            ></a>
+            <a href="#" class="social"><i class="fa-brands fa-google"></i></a>
+            <a href="#" class="social"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </form>
+      </div>
+
+      <div class="form-container login-container">
+        <form class="form-lg" id="login-form">
+          <h1>Login</h1>
+          <div class="form-control2">
+            <input
+              type="email"
+              class="email-2"
+              name="email"
+              placeholder="Email"
+              maxlength="32"
+              required
+            />
+            <small class="email-error-2"></small>
+            <span></span>
+          </div>
+          <div class="form-control2">
+            <input
+              type="password"
+              class="password-2"
+              name="password"
+              placeholder="Password"
+              required
+            />
+            <small class="password-error-2"></small>
+            <span></span>
+          </div>
+
+          <div class="content">
+            <div class="checkbox">
+              <input type="checkbox" name="remember" id="remember" />
+              <label for="remember">Remember Me</label>
+            </div>
+            <div class="pass-link">
+              <a href="#">Forgot Password?</a>
+            </div>
+          </div>
+          <button type="submit" value="submit">Login</button>
+          <span>Sign In with Different Account</span>
+          <div class="social-container">
+            <a href="#" class="social" aria-label="Login with Facebook"
+              ><i class="fa-brands fa-facebook-f"></i
+            ></a>
+            <a href="#" class="social" aria-label="Login with Google"
+              ><i class="fa-brands fa-google"></i
+            ></a>
+            <a href="#" class="social" aria-label="Login with Apple"
+              ><i class="fa-brands fa-apple"></i
+            ></a>
+          </div>
+        </form>
+      </div>
+
+      <div class="overlay-container">
+        <div class="overlay">
+          <div class="overlay-panel overlay-left">
+            <h1 class="title">
+              Study <br />
+              Planner
+            </h1>
+            <p>Welcome to our Study Planner</p>
+            <button type="button" class="ghost" id="login">
+              Login
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+          </div>
+
+          <div class="overlay-panel overlay-right">
+            <h1 class="title">
+              Study <br />
+              Planner
+            </h1>
+            <p>
+              Register now to start planning your study schedule and stay on top
+              of your academic goals!
+            </p>
+            <button type="button" class="ghost" id="register">
+              Register
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="/js/preferences.js"></script>
+    <script src="/js/login.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

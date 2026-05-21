@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Planner - Schedule</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://code.highcharts.com/gantt/highcharts-gantt.js"></script>
+  <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+</head>
+
+<body>
+  <div class="app-layout">
+    <%- include('partials/sidebar') %>
+
+      <main class="main-content">
+        <div class="page-header">
+          <h2>Schedule &amp; Gantt Chart</h2>
+          <p>
+            Visualise your tasks, milestones and deadlines across the semester
+          </p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="App.openModal('addTaskModal')">Add Task</button>
+          <button class="btn btn-secondary" onclick="App.openModal('editTaskModal')">Edit Task</button>
+          <button class="btn btn-danger" onclick="App.openModal('deleteTaskModal')">Delete Task</button>
+        </div>
+
+        <div class="card filter-card">
+          <div style="
+              display: flex;
+              gap: 16px;
+              align-items: center;
+              flex-wrap: wrap;
+            ">
+            <div class="form-group" style="margin-bottom: 0; min-width: 200px">
+              <label for="moduleFilter">Filter by Module</label>
+              <select id="moduleFilter" class="form-control">
+              </select>
+            </div>
+            <div style="
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                margin-left: auto;
+              ">
+              <span class="badge badge-primary">&#9632; Task</span>
+              <span class="badge badge-warning">&#9670; Milestone</span>
+              <span class="badge badge-danger">&#9632; Deadline</span>
+              <span class="badge badge-success">&#9632; Completed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card section-spacer">
+          <div class="card-header">
+            <h3>Gantt Chart</h3>
+          </div>
+          <div class="gantt-container" id="ganttContainer">
+            <!-- This is were the gantt chart is displayed-->
+            <div class="gantt-chart" id="ganttChart"></div>
+          </div>
+          <div class="modal-overlay" id="addTaskModal">
+            <div class="modal">
+              <div class="modal-header">
+                <h3>Add Task</h3>
+                <button class="modal-close" onclick="App.closeModal('addTaskModal')">&times;</button>
+              </div>
+              <!-- This is the addition form-->
+              <form id="addTaskForm" method="POST" action="/addTask">
+                <legend>Add Task</legend>
+
+                <div class="schedule-two-cols">
+                  <div class="schedule-field">
+                    <label for="personalTaskModule" class="editCanDisable">Module</label>
+                    <select name="personalTaskModule" id="personalTaskModule" class="editCanDisable" size=1></select><br />
+                  </div>
+                  <div class="schedule-field">
+                    <label for="personalTaskAssess">Assessment</label>
+                    <select name="personalTaskAssess" id="personalTaskAssess" size=1 required></select>
+                  </div>
+                </div>
+
+                <div class="schedule-field">
+                  <label for="personalTaskName">Task Name</label>
+                  <input type="text" id="personalTaskName" name="personalTaskName" required><br />
+                </div>
+
+                <div class="schedule-field">
+                  <label for="personalTaskReq">Task Requirements</label>
+                  <input type="text" id="personalTaskReq" name="personalTaskReq"><br />
+                </div>
+
+                <div class="schedule-two-cols">
+                  <div class="schedule-field">
+                    <label for="personalTaskType">Task Type</label>
+                    <select name="personalTaskType" id="personalTaskType" required>
+                      <option value="writing">Writing</option>
+                      <option value="programming">Programming</option>
+                      <option value="studying">Studying</option>
+                      <option value="research">Research</option>
+                      <option value="revision">Revision</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div class="schedule-field">
+                    <label for="personalTaskETA">Estimated Completion Time</label>
+                    <input type="number" id="personalTaskETA" name="personalTaskETA" value=0>
+                  </div>
+                </div>
+
+                <div class="schedule-two-cols">
+                  <div class="schedule-field">
+                    <label for="personalTaskStart">Task Start</label>
+                    <input type="datetime-local" id="personalTaskStart" name="personalTaskStart" required>
+                  </div>
+
+                  <div class="schedule-field">
+                    <label for="personalTaskEnd">Task End</label>
+                    <input type="datetime-local" id="personalTaskEnd" name="personalTaskEnd" required>
+                  </div>
+                </div>
+
+                <div class="schedule-field">
+                  <label for="personalTaskDep">Dependencies</label>
+                  <select name="personalTaskDep" id="personalTaskDep" size=1 multiple
+                    value="Select Dependencies"></select>
+                </div>
+
+                <div class="schedule-field">
+                  <label for="personalTaskNote">Task Notes</label>
+                  <input type="text" id="personalTaskNote" name="personalTaskNote">
+                </div>
+
+                <div class="schedule-checkbox">
+                  <label for="personalTaskMilestone">Milestone</label>
+                  <input type="checkbox" , id="personalTaskMilestone" name="personalTaskMilestone">
+                </div>
+
+                <div class="schedule-actions-row">
+                  <button type="submit" value="submit" id="addTask">Add Task</button>
+                  <input type="reset" value="Clear Form">
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="modal-overlay" id="deleteTaskModal">
+            <div class="modal">
+              <div class="modal-header">
+                <h3>Delete Task</h3>
+                <button class="modal-close" onclick="App.closeModal('deleteTaskModal')">&times;</button>
+              </div>
+              <!-- This is the delete form-->
+              <form id="delTaskForm" method="POST" action="/delTask">
+                <legend>Delete Task</legend>
+                <div class="schedule-field">
+                  <label for="delTaskId">Task ID's</label>
+                  <select name="delTaskId" id="delTaskId" required></select>
+                </div>
+
+                <div class="schedule-actions-row">
+                  <button type="submit" value="submit">Remove Task</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="modal-overlay" id="editTaskModal">
+            <div class="modal">
+              <div class="modal-header">
+                <h3>Edit Task</h3>
+                <button class="modal-close" onclick="App.closeModal('editTaskModal')">&times;</button>
+              </div>
+              <!-- This is the edit form-->
+              <form id="editTaskForm" method="POST" action="/editTask">
+                <legend>Edit Task</legend>
+                <div class="schedule-field">
+                  <label for="editTaskId">Task ID's</label>
+                  <select name="editTaskId" id="editTaskId" required>Select Task</select>
+                </div>
+
+                <div class="schedule-two-cols">
+                  <div class="schedule-field">
+                    <label for="editTaskModuleId" class="editCanDisable">Edit Module</label>
+                    <select name="editTaskModuleId" id="editTaskModuleId" class="editCanDisable" required></select>
+                  </div>
+                  <div class="schedule-field">
+                    <label for="editTaskAssessmentId" class="editCanDisable">Assessment</label>
+                    <select name="editTaskAssessmentId" id="editTaskAssessmentId" size=1 class="editCanDisable" required></select>
+                  </div>
+                </div>
+
+                <div class="schedule-field">
+                  <label for="editTaskName">Task Name</label>
+                  <input type="text" id="editTaskName" name="editTaskName" required>
+                </div>
+                <div class="schedule-field">
+                  <label for="editTaskRequirements" class="editCanDisable">Task Requirements</label>
+                  <input type="text" id="editTaskRequirements" name="editTaskRequirements" class="editCanDisable">
+                </div>
+                <div class="schedule-field">
+                  <label for="editTaskNotes">Task Notes</label>
+                  <input type="text" id="editTaskNotes" name="editTaskNotes">
+                </div>
+                <div class="schedule-field">
+                  <label for="editTaskType" class="editCanDisable">Task Type</label>
+                  <select name="editTaskType" id="editTaskType" class="editCanDisable" required>
+                    <option value="writing">Writing</option>
+                    <option value="programming">Programming</option>
+                    <option value="studying">Studying</option>
+                    <option value="research">Research</option>
+                    <option value="revision">Revision</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="schedule-two-cols">
+                  <div class="schedule-field">
+                    <label for="editTaskEstimatedHours" class="editCanDisable">Estimated Completion Time</label>
+                    <input type="number" id="editTaskEstimatedHours" name="editTaskEstimatedHours"
+                      class="editCanDisable" value=0>
+                  </div>
+                  <div class="schedule-field">
+                    <label for="editTaskCompleted" id="completionNumber">0% Completion</label>
+                    <input type="range" id="editTaskCompleted" name="editTaskCompleted" min=0 max=100 value="0">
+                  </div>
+                </div>
+
+                <div class="schedule-two-cols">
+                  <div class="schedule-field">
+                    <label for="editTaskStartDate" class="editCanDisable">Task Start</label>
+                    <input type="datetime-local" id="editTaskStartDate" name="editTaskStartDate" class="editCanDisable">
+                  </div>
+                  <div class="schedule-field">
+                    <label for="editTaskEndDate" class="editCanDisable">Task End</label>
+                    <input type="datetime-local" id="editTaskEndDate" name="editTaskEndDate" class="editCanDisable">
+                  </div>
+                </div>
+                <div class="schedule-field">
+                  <label for="editTaskDependencies" class="editCanDisable">Dependencies</label>
+                  <select name="editTaskDependencies" id="editTaskDependencies" size=1 multiple class="editCanDisable"
+                    value="Select Dependencies"></select>
+                </div>
+                <div class="schedule-checkbox">
+                  <label for="editTaskMilestone">Milestone</label>
+                  <input type="checkbox" , id="editTaskMilestone" name="editTaskMilestone" class="editCanDisable">
+                </div>
+                <div class="schedule-actions-row">
+                  <button type="submit" value="submit" id="editTaskButton">Edit Task</button>
+                  <input type="reset" id="editClearFrom" class="editCanDisable" value="Clear Form">
+                </div>
+              </form>
+            </div>
+          </div> 
+        </div>
+        <div class="card" style="margin-top: 20px">
+          <div class="card-header">
+            <h3>All Tasks</h3>
+          </div>
+          <div class="table-wrapper">
+            <table id="taskTable">
+              <thead>
+                <tr>
+                  <th id="taskTableID">ID</th>
+                  <th id="taskTableModuleID">Module</th>
+                  <th id="taskTableName">Task</th>
+                  <th id="taskTableType">Type</th>
+                  <th id="taskTableStart">Start</th>
+                  <th id="taskTableEnd">End</th>
+                  <th id="taskTableProgress">Progress</th>
+                  <th id="taskTableDep">Dependencies</th>
+                  <th id="taskTableNote">Notes</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 20px">
+          <div class="card-header">
+            <h3>All Milestones</h3>
+          </div>
+          <div class="table-wrapper">
+            <table id="milestoneTable">
+              <thead>
+                <tr>
+                  <th id="milestoneTableID">ID</th>
+                  <th id="milestoneModuleTableID">Module</th>
+                  <th id="milestoneTableName">Task</th>
+                  <th id="milestoneTableEnd">Deadline</th>
+                  <th id="milestoneTableProgress">Completed</th>
+                  <th id="milestoneTableDep">Dependencies</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 20px">
+          <div class="card-header">
+            <h3>All Assessment</h3>
+          </div>
+          <div class="table-wrapper">
+            <table id="assessmentTable">
+              <thead>
+                <tr>
+                  <th id="assessmentTableID">ID</th>
+                  <th id="assessmentModuleTableID">Module</th>
+                  <th id="assessmentTableName">Name</th>
+                  <th id="assessmentTableType">Type</th>
+                  <th id="assessmentTableWeight">Weight</th>
+                  <th id="assessmentTableStart">Start</th>
+                  <th id="assessmentTableEnd">Deadline</th>
+                  <th id="assessmentTableProgress">Progress</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script type="module" src="/js/schedule.js"></script>
+</body>
+
+</html>

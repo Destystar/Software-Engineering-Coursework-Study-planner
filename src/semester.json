@@ -1,0 +1,84 @@
+{   
+    "semester": "2026 Semester 2",
+    "start_date": "2026-01-15",
+    "end_date": "2026-05-22",
+    "modules": [
+        {
+            "code": "CMP-5012B",
+            "name": "Systems Engineering",
+            "tasks": [
+                {
+                    "id":"T1",
+                    "assessmentId":"A1",
+                    "name":"Write use case diagrams",
+                    "type":"writing",
+                    "startDate":"2026-02-03",
+                    "endDate":"2026-02-14",
+                    "estimatedHours":8,
+                    "requirement":"5 use case diagrams completed",
+                    "completed":0.5,
+                    "dependencies":["T2"],
+                    "notes":"Get previous diagrams peer-reviewed"
+                },
+                {
+                    "id":"T2",
+                    "assessmentId":"A1",
+                    "name":"Write Use Cases",
+                    "type":"writing",
+                    "startDate":"2026-01-24",
+                    "endDate":"2026-02-03",
+                    "estimatedHours":6,
+                    "requirement":"12 use case developed",
+                    "completed":0.85,
+                    "dependencies":[],
+                    "notes":"Need to implement use case "
+                },
+                {
+                    "id":"T3",
+                    "assessmentId":"A1",
+                    "name":"Create Presentation",
+                    "type":"writing",
+                    "startDate":"2026-02-20",
+                    "endDate":"2026-02-25",
+                    "estimatedHours":4,
+                    "requirement":"Transfer details to powerpoint",
+                    "completed":0.4,
+                    "dependencies":["T1","T2"],
+                    "notes":"Include all main user flows"
+                }
+            ],
+            "milestones":[
+                {
+                    "id":"M1",
+                    "moduleId":"CMP-5012B",
+                    "assessmentId":"A1",
+                    "name":"Requirements section complete",
+                    "deadline":"2026-02-30 15:00",
+                    "taskIds":["T1","T2"],
+                    "completed":false
+                }
+            ],
+            "assessments":[
+                {
+                    "id":"A1",
+                    "name":"Design and Requirements",
+                    "type": "coursework",
+                    "weight": 45,
+                    "start":"2026-01-20",
+                    "deadline":"2026-02-30 15:00",
+                    "completed":false
+                },
+                {
+                    "id":"A2",
+                    "name": "Demonstration",
+                    "type": "exam",
+                    "weight": 45,
+                    "start": "2026-05-22 15:00",
+                    "deadline": "2026-05-22 23:59",
+                    "completed":false
+                }
+            ]
+        }
+        
+    ]
+}

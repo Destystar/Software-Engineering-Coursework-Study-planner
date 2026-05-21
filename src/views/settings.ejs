@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Planner - Settings</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <%- include('partials/sidebar') %>
+
+      <main class="main-content">
+        <div class="page-header">
+          <h2>Settings</h2>
+          <p>Manage your account and interface preferences</p>
+        </div>
+
+        <div class="tabs">
+          <button
+            class="tab active"
+            onclick="SettingsPage.showTab('preferences', this)"
+          >
+            Preferences
+          </button>
+          <button class="tab" onclick="SettingsPage.showTab('account', this)">
+            Account
+          </button>
+          <button
+            class="tab"
+            onclick="SettingsPage.showTab('accessibility', this)"
+          >
+            Accessibility
+          </button>
+        </div>
+
+        <div id="preferencesTab" class="tab-content active">
+          <div class="card">
+            <div class="card-header">
+              <h3>Colour Scheme</h3>
+            </div>
+
+            <div class="theme-options">
+              <button
+                class="theme-swatch"
+                data-theme="indigo"
+                onclick="SettingsPage.setTheme('indigo')"
+              >
+                <span class="theme-dot indigo"></span>
+                <span>Indigo</span>
+              </button>
+              <button
+                class="theme-swatch"
+                data-theme="emerald"
+                onclick="SettingsPage.setTheme('emerald')"
+              >
+                <span class="theme-dot emerald"></span>
+                <span>Emerald</span>
+              </button>
+              <button
+                class="theme-swatch"
+                data-theme="rose"
+                onclick="SettingsPage.setTheme('rose')"
+              >
+                <span class="theme-dot rose"></span>
+                <span>Rose</span>
+              </button>
+              <button
+                class="theme-swatch"
+                data-theme="slate"
+                onclick="SettingsPage.setTheme('slate')"
+              >
+                <span class="theme-dot slate"></span>
+                <span>Slate</span>
+              </button>
+            </div>
+
+            <p class="inline-muted section-spacer">
+              Your theme choice is saved locally for this browser.
+            </p>
+          </div>
+        </div>
+
+        <div id="accountTab" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3>Account</h3>
+            </div>
+            <div id="accountInfo"></div>
+          </div>
+        </div>
+
+        <div id="accessibilityTab" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3>Accessibility</h3>
+            </div>
+            <div id="accessibilityInfo">
+              <p class="inline-muted">
+                Use your operating system or browser settings for high contrast,
+                larger text, reduced motion, and screen reader tuning. This app
+                follows the same layout and focus order as the rest of the
+                dashboard.
+              </p>
+            </div>
+
+            <div class="settings-subsection section-spacer">
+              <h3 class="settings-subsection-title">Text</h3>
+              <div class="form-group a11y-option">
+                <label class="a11y-checkbox-label" for="textBoldToggle">
+                  <input type="checkbox" id="textBoldToggle" />
+                  <span>Bold text</span>
+                </label>
+                <p class="inline-muted a11y-option-hint">
+                  Makes all the text bold.
+                </p>
+              </div>
+              <div class="form-group a11y-option">
+                <label class="a11y-checkbox-label" for="textLargeToggle">
+                  <input type="checkbox" id="textLargeToggle" />
+                  <span>Large text</span>
+                </label>
+                <p class="inline-muted a11y-option-hint">
+                  Makes all the text larger.
+                </p>
+              </div>
+            </div>
+
+            <div class="settings-subsection section-spacer">
+              <h3 class="settings-subsection-title">Motion</h3>
+              <div class="form-group a11y-option">
+                <label class="a11y-checkbox-label" for="reduceMotionToggle">
+                  <input type="checkbox" id="reduceMotionToggle" />
+                  <span>Reduce animations</span>
+                </label>
+                <p class="inline-muted a11y-option-hint">
+                  Shortens or removes transitions and simple motion in this app.
+                </p>
+              </div>
+            </div>
+
+            <div class="settings-subsection section-spacer">
+              <h3 class="settings-subsection-title">Visibility</h3>
+              <div class="form-group a11y-option">
+                <label class="a11y-checkbox-label" for="enhancedFocusToggle">
+                  <input type="checkbox" id="enhancedFocusToggle" />
+                  <span>Stronger focus indicators</span>
+                </label>
+                <p class="inline-muted a11y-option-hint">
+                  Makes keyboard focus outlines easier to see on links, buttons,
+                  and fields.
+                </p>
+              </div>
+              <div class="form-group a11y-option">
+                <label class="a11y-checkbox-label" for="highContrastToggle">
+                  <input type="checkbox" id="highContrastToggle" />
+                  <span>Higher contrast colours</span>
+                </label>
+                <p class="inline-muted a11y-option-hint">
+                  Darker text and stronger borders to improve visibility.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/settings.js"></script>
+  </body>
+</html>

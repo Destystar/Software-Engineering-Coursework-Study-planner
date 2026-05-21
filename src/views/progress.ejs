@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="app-layout">
+  <%- include('partials/sidebar', { active: active }) %>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h2>Progress</h2>
+      <p>Track progress across modules and tasks</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Module Progress</h3>
+      </div>
+      <div id="progressModules"></div>
+    </div>
+
+    <div class="card section-spacer">
+      <div class="card-header">
+        <h3>Task Progress</h3>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Module</th>
+              <th>Type</th>
+              <th>Progress</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="progressTasks"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="taskNotesModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="taskNotesTitle">Task Notes</h3>
+      <button class="modal-close" onclick="App.closeModal('taskNotesModal')">&times;</button>
+    </div>
+
+    <p id="taskNotesText" class="inline-muted"></p>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="App.closeModal('taskNotesModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="editTaskModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="editTaskTitle">Edit Task Progress</h3>
+            <button class="modal-close" onclick="App.closeModal('editTaskModal')">&times;</button>
+        </div>
+
+        <div class="form-group">
+            <label for="editProgressTaskName">Task Name</label>
+            <input type="text" id="editProgressTaskName" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="editTaskProgress">Progress (%)</label>
+            <input type="number" id="editTaskProgress" class="form-control" min="0" max="100">
+    </div>
+
+        <div class="form-group">
+            <label for="editTaskNotes">Notes</label>
+            <input type="text" id="editTaskNotes" class="form-control" rows="4">
+    </div>
+    
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="App.closeModal('editTaskModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="ProgressPage.saveTaskEdit()">Save</button>
+        </div>
+</div>
+
+
+<script src="/js/app.js"></script>
+<script src="/js/progress.js"></script>
+</body>
+</html>

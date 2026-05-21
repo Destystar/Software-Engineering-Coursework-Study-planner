@@ -1,0 +1,135 @@
+<aside class="sidebar" id="sidebar">
+  <!-- Sidebar Header -->
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <div class="logo-icon">📚</div>
+      <div>
+        <div class="brand-title">Study Planner</div>
+        <div class="brand-subtitle">Dashboard</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapse Toggle Button -->
+  <button class="sidebar-toggle" id="sidebarToggle" title="Collapse sidebar">
+    <span>‹</span>
+  </button>
+
+  <!-- Navigation Sections -->
+  <nav class="sidebar-nav">
+    <!-- Main Navigation -->
+    <div class="nav-section">
+      <div class="nav-section-title">NAVIGATION</div>
+      <a href="/" class="nav-link" data-page="index">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="/modules" class="nav-link" data-page="modules">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">Modules</span>
+      </a>
+      <a href="/schedule" class="nav-link" data-page="schedule">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Schedule</span>
+      </a>
+    </div>
+
+     <!-- Alerts Section -->
+<div class="nav-section">
+  <div class="nav-section-title">ALERTS</div>
+  <a href="/deadlines" class="nav-link alert-link" data-page="deadlines">
+    <span class="nav-icon">⚠️</span>
+    <span class="nav-label">Deadlines</span>
+    <span class="badge badge-danger" id="deadlineBadge">0</span>
+  </a>
+  <a href="/progress" class="nav-link" data-page="progress">
+    <span class="nav-icon">📊</span>
+    <span class="nav-label">Progress</span>
+  </a>
+</div>
+
+    <!-- Settings Section -->
+    <div class="nav-section">
+      <div class="nav-section-title">SETTINGS</div>
+      <a href="/settings" class="nav-link" data-page="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- User Card (Footer) -->
+  <div class="sidebar-footer" id="userSection" style="display: none">
+    <div class="user-card">
+      <div class="user-avatar">👤</div>
+      <div class="user-info">
+        <div class="user-name" id="userName">User</div>
+        <div class="user-email" id="userEmail">user@email.com</div>
+      </div>
+    </div>
+    <button class="btn btn-logout" id="logoutBtn" onclick="logout()">
+      Log Out
+    </button>
+  </div>
+
+  <!-- Login CTA (when logged out) -->
+  <div class="sidebar-footer" id="loginSection">
+    <a
+      href="/login"
+      class="btn btn-primary"
+      style="width: 100%; text-align: center"
+    >
+      Login
+    </a>
+  </div>
+</aside>
+
+<script src="/js/preferences.js"></script>
+<script>
+  // Set active nav link based on current page
+  document.addEventListener("DOMContentLoaded", () => {
+    const currentPage = window.location.pathname.replace("/", "") || "index";
+    const navLinks = document.querySelectorAll(".nav-link");
+    navLinks.forEach((link) => {
+      const page = link.getAttribute("data-page");
+      if (page === currentPage || (currentPage === "" && page === "index")) {
+        link.classList.add("active");
+      }
+    });
+
+    // Populate user info
+    const user = App.getCurrentUser();
+    const userSection = document.getElementById("userSection");
+    const loginSection = document.getElementById("loginSection");
+    if (user) {
+      document.getElementById("userName").textContent = user.username;
+      document.getElementById("userEmail").textContent =
+        user.email || "student@learn.com";
+      userSection.style.display = "block";
+      loginSection.style.display = "none";
+    } else {
+      userSection.style.display = "none";
+      loginSection.style.display = "block";
+    }
+  });
+
+  // Sidebar toggle functionality
+  const sidebarToggle = document.getElementById("sidebarToggle");
+  const sidebar = document.getElementById("sidebar");
+  sidebarToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("collapsed");
+    localStorage.setItem(
+      "sidebarCollapsed",
+      sidebar.classList.contains("collapsed"),
+    );
+  });
+
+  // Restore sidebar state
+  if (localStorage.getItem("sidebarCollapsed") === "true") {
+    sidebar.classList.add("collapsed");
+  }
+
+  function logout() {
+    App.logout();
+  }
+</script>

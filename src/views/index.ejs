@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Planner - Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <%- include('partials/sidebar') %>
+
+      <main class="main-content">
+        <div class="page-header">
+          <h2>Study Dashboard</h2>
+          <p id="semesterName" class="inline-muted">Loading…</p>
+        </div>
+
+        <div class="grid-4 stats-row" id="statsRow">
+          <div class="stat-card">
+            <div class="stat-icon blue">&#128218;</div>
+            <div class="stat-info">
+              <h4>Modules</h4>
+              <div class="stat-value" id="statModules">0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">&#9989;</div>
+            <div class="stat-info">
+              <h4>Tasks Done</h4>
+              <div class="stat-value" id="statCompleted">0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">&#9203;</div>
+            <div class="stat-info">
+              <h4>Upcoming Deadlines</h4>
+              <div class="stat-value" id="statUpcoming">0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">&#9888;</div>
+            <div class="stat-info">
+              <h4>Missed Deadlines</h4>
+              <div class="stat-value" id="statMissed">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2 section-spacer">
+          <div class="card">
+            <div class="card-header">
+              <h3>&#9203; Upcoming Deadlines</h3>
+            </div>
+            <div id="upcomingDeadlines" class="deadline-stack"></div>
+          </div>
+
+          <div class="card">
+            <div class="segment-panel segment-panel--success">
+              <div class="segment-panel__head">
+                <h3 class="segment-panel__title">&#9989; Completed Deadlines</h3>
+              </div>
+              <div id="completedDeadlines" class="segment-panel__body"></div>
+            </div>
+            <div class="segment-panel segment-panel--danger">
+              <div class="segment-panel__head">
+                <h3 class="segment-panel__title">&#9888; Missed Deadlines</h3>
+              </div>
+              <div id="missedDeadlines" class="segment-panel__body"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card section-spacer">
+          <div class="card-header">
+            <h3>Module Progress Overview</h3>
+            <a href="/modules" class="btn btn-secondary btn-sm"
+              >View All Modules</a
+            >
+          </div>
+          <div id="moduleProgress"></div>
+        </div>
+
+        <div class="card section-spacer table-card">
+          <div class="card-header">
+            <h3>Recent Activities</h3>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Activity</th>
+                  <th>Type</th>
+                  <th>Hours</th>
+                  <th>Task</th>
+                </tr>
+              </thead>
+              <tbody id="recentActivities"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/index.js"></script>
+  </body>
+</html>
